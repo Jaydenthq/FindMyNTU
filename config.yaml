@@ -1,0 +1,38 @@
+pipeline_version: '0.1'
+pilot: ['01', '09', '11', '17']
+max_batch: 5
+review: {mode: local, external_call_limit: 0}
+sampling: {long_after_sec: 1800, step_sec: 1, long_step_sec: 2}
+filters:
+  blur_percentile: 20
+  blur_by_video: {}
+  max_face_pct: 10
+  max_person_pct: 35
+  duplicate_bits: 5
+  scene_change: 0.32
+  black_mean: 12
+  white_mean: 245
+  max_text_fraction: 0.40
+  subtitle_start: 0.84
+  max_ocr_width: 1600
+  person_width: 480
+  ocr_confidence: 55
+  min_face_px: 28
+panorama: {width: 960, height: 652, horizontal: 90, vertical: 65, yaws: [0,90,180,270]}
+layouts: {'09': stacked, '10': panorama}
+require_mask: ['13']
+require_exclusions: ['19','20']
+evidence: {max_age: 60, speech_window: 10, fuzzy_ratio: 0.78}
+checks:
+  sample: 50
+  max_usable_rejects: 10
+  max_junk: 5
+  min_correct: 45
+  max_wrong_high: 2
+  min_kept: 0.10
+  max_kept: 0.70
+  min_unknown: 0.05
+  max_place_share: 0.30
+  jump_sec: 10
+  single_anchor_sec: 180
+seed: 314

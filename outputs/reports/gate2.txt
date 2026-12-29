@@ -1,0 +1,14 @@
+Gate 2 | review required
+09: 8 segments, 83 timestamps. Unknown: 70/146 (47.9%)
+Concentration: the_hive 100.0%
+Pilot videos outside this run: 01, 11, 17
+
+Both building labels are provisional and refer to the photographed landmark across the road.
+Two explicit on-screen titles were transcribed as manual chapter anchors. No chapter file was supplied.
+74 more views inherit the daytime label within that shot. No human verification, floor or zone assignments.
+No speech detected locally. The upload date is unknown. Six interior or terrace segments await review.
+Two shelf labels describe local collections only. Twenty wayfinding views were excluded as anchors.
+The 30% concentration flag is expected for a single video about The Hive. It remains active.
+The 76 building-labelled views include 52 off-axis views. Of 24 tower-facing views, 13 have graphics.
+The 11 remaining views come from one daytime viewpoint with varying traffic. Prefer 37s at yaw 0.
+Keep the source video, generated views and contact sheets private. The original framing, people and captions have not been cleared for publication.

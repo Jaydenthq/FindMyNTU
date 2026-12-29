@@ -1,0 +1,43 @@
+name: Review a campus scene
+description: Suggest a place or explain why the evidence is inconclusive.
+title: "[Scene review] Video 09 · "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use timestamps and text only. Keep photos, private links, names of people and private evaluation data out of the issue.
+  - type: dropdown
+    id: scene
+    attributes:
+      label: Scene
+      options:
+        - "02 · Open atrium"
+        - "03 · Group classroom"
+        - "04 · Planted terrace"
+        - "05 · Window lounge"
+        - "06 · Reading tables"
+        - "07 · Course reserves"
+        - "Other scene or video"
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: Video ID and timestamp
+      placeholder: "09 at 02:14"
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Suggested building or unknown
+      description: Include floor or zone only if independently supported.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What supports your answer?
+      description: Describe a physical sign, current-location narration or a verifiable campus reference. Explain any conflicting clues.
+    validations:
+      required: true

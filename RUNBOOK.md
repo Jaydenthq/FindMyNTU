@@ -1,0 +1,120 @@
+# Run the dataset pipeline
+
+[Project](README.md) · [Pilot OKRs](OKRs.md)
+
+## First run
+
+Install Python 3.11 or 3.12, FFmpeg/ffprobe with v360 and Tesseract with English
+(and chi_sim for Chinese). Ensure those tools are on PATH. Run from the extracted
+project folder. On Windows activate .venv with .venv\Scripts\Activate.ps1.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+## Start an isolated run
+
+The tracked `outputs/` files describe a previous pilot. They cannot be rebuilt
+without its private frames. Use a clean working directory so new run data stays
+private and the pilot records stay intact. From a Git checkout in a POSIX shell,
+including Git Bash on Windows, run these commands once per new workspace. Pick
+a fresh name in place of `local-run` if that directory already exists.
+
+```sh
+mkdir -p data
+mkdir data/local-run &&
+  git archive HEAD ntu.py src config.yaml places.yaml sources.example.yaml | tar -x -C data/local-run &&
+cd data/local-run &&
+mkdir data &&
+cp sources.example.yaml data/sources.yaml
+```
+
+Use a folder with authorized local videos. Each filename must begin with the
+two-digit ID, e.g. `09 - Tour.webm`. Put the originals in `raw_videos/` under
+the run directory or pass `--root "/path/to/videos"` to each video command.
+This program never moves or edits input videos. Fill in known upload dates
+(YYYY-MM-DD), splits, chapters, masks and exclusions in `data/sources.yaml`.
+Run `python ntu.py setup 09` to inspect video 09, then check the Gate 0 report.
+The processing commands below run from the same isolated directory.
+
+The date in Drive usually describes a copy. Blank upload dates stay blank and
+use an unknown_ filename prefix. Reprocess in a new workspace to change dates.
+Edit the draft places.yaml with approved aliases, zones and levels. Review
+config.yaml before the first run. Keep each split fixed per source.
+
+The original pilot 09 file has a stacked panorama, title card and observed cuts in
+sources.example.yaml. Check these times before using a different edit. Coordinates
+for masks are normalized left, top, right, bottom in rendered views. Exclusions
+are half-open second intervals. Require a watermark mask for 13, exclude private
+chapters for 19/20 and check automatic layout warnings before running. Set
+nonplace intervals for food shots, full-screen graphics and other irrelevant
+sections. Add cuts in sampled seconds for missed changes. Work cache keeps full
+sampled JPEGs locally. Check free disk space before processing long videos.
+
+## Stages
+
+Run one stage at a time. An approval flag records your decision to continue.
+Omit IDs to use the four pilot videos or give specific IDs after the command.
+Use --allow-batch only after reviewing the full dry run. The limit is five videos.
+After two failures, investigate the reported step before rerunning.
+
+1. **Filter** after setup review. Run `python ntu.py filter 09 --approved setup`.
+   See outputs/reports/gate1.txt, data/contact_sheets/ and the complete local
+   data/work/09/decisions.csv. The provisional manifest starts with unknown labels.
+   Review 50 kept and 50 rejected views. Multiple angles at the same timestamp
+   share a visit. OpenCV HOG and Haar detectors are CPU baselines and miss
+   seated people and profiles. Manually check crowd coverage, overlay graphics,
+   watermark positions, plain corridors and non-place content. Mark individual
+   exclusions by file column in data/review/09_nonplace.csv or by interval.
+   Use a fresh working directory when revising filters to keep earlier work.
+2. **Prepare** after approving filtering and places. Supply local 09*.vtt or
+   09*.srt under data/transcripts/. If missing, optional `pip install faster-whisper`
+   and `python ntu.py transcribe 09 --approved filter` download model weights on
+   first detected speech. FFmpeg decodes locally before voice detection. Check all automatic captions.
+   Run `python ntu.py prepare 09 --approved filter`. Review data/review/09.csv
+   with its numbered image grids. OCR ignores the subtitle band and caches by
+   image content. All extracted text is untrusted. Import CSV columns as plain
+   text, turn off spreadsheet formula evaluation and preserve leading zeros.
+3. **Mark anchors** only where evidence exists. Leave other source/place_id cells
+   empty. Enter source (human, sign, chapter, narration or guess), place_id and
+   evidence. Sign requires sign_type=here after checking a physical sign. Enter
+   direction for directories or arrows. Never treat graphics or posters
+   as physical signs. For the pilot, an explicit on-screen section title naming
+   the pictured building can be transcribed as a manual chapter after checking
+   the whole panorama. Document its origin and timestamp in evidence. Never
+   infer chapters from video names, incidental mentions or nearby destinations.
+   Evidence notes without an anchor are retained on unknown segments.
+   A label_cut_corrections mapping in data/sources.yaml moves a manual cut
+   for segment review, preserving the original filtering results. Automatic
+   cuts, sampling gaps and chapter breaks remain in force.
+   Verify speech describes the current scene. Use only evidenced level and zone
+   identifiers from places.yaml. Optional visual_description and hero fields are
+   local review decisions. A guess is never propagated. There is no automatic
+   cross-video model in this version.
+4. **Label** with `python ntu.py label 09 --approved review`. Check segments.csv
+   in outputs/, local strips and Gate 2 report. Anchors propagate at most 60s
+   within the same scene. Detailed levels and zones stay on the evidenced frame.
+   Correct manifest rows explicitly and set human_verified=True to lock them.
+   The program backs up prior manifests under data/backups/. Run
+   `python ntu.py rebuild` to recreate the local view from the manifest.
+5. **Audit** after review with `python ntu.py audit --approved labels`. Score
+   each sampled row in data/audit/*.csv using 1 if the named property is true
+   (usable_rejects, junk, correct, wrong_high) or 0 otherwise. Keep the answer
+   key private. Rerun audit for the Gate 3 report. Missing grades remain pending.
+   Stop on warnings. Do not adjust a threshold just to pass. Archive stale audit
+   sheets before resampling a changed dataset.
+
+The CLI reuses completed per-video indexes and metric caches. Keep data/work/
+between runs. All reports describe the last invocation of that stage. If you use
+Git, run git status and python scripts/check_staged.py before each commit. Never
+stage media, private links, captions, secrets or weights. Review manifest free
+text for privacy before any sharing.
+
+## Update the pilot OKRs
+
+Use the [tracking issues](https://github.com/Jaydenthq/FindMyNTU/issues?q=is%3Aissue%20in%3Atitle%20%22Pilot%20OKR%22) for progress updates. Keep each bracketed title prefix intact. Check off results only when the corresponding measurements are available. Submit scorecard changes through a pull request.
+
+From the repository root, `python scripts/pilot_issues.py` previews the three checklists locally. The maintainer can use `python scripts/pilot_issues.py --create` with an authenticated GitHub CLI to add any missing tracking issues to Jaydenthq/FindMyNTU. This leaves existing open and closed issues untouched.

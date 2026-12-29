@@ -1,0 +1,23 @@
+# Copy to data/sources.yaml. Replace nulls with actual metadata.
+videos:
+  '01':
+    upload_date: null
+    source_url: null
+    split: train
+    chapters: []  # [{start: 0, title: 'North Spine'}]
+  '09':
+    upload_date: null
+    source_url: null
+    split: validation
+    chapters: []
+    # Observed on the supplied 157.401s SoIePFkVd5A recording only.
+    cuts: [4, 43, 66, 88, 106, 123, 130, 139, 150]
+    label_cut_corrections: {130: 131}  # Preserve the original filter decisions.
+    nonplace: [[150, 158]]
+  '11': {upload_date: null, source_url: null, split: test, chapters: []}
+  '17': {upload_date: null, source_url: null, split: train, chapters: []}
+# Optional fields per video
+# layout: flat, panorama or stacked
+# masks: [[left,top,right,bottom]]  normalized rectangles, required for 13
+# exclude: [[start_sec,end_sec]]  private intervals, required for 19 and 20
+# ocr_lang: eng+chi_sim

@@ -1,0 +1,6 @@
+Gate 0 | No external calls. Draft places require approval.
+OCR: Tesseract detected
+Expected one source for 01, found 0 in raw_videos
+09: 1920x1080 157.40s stacked, upload unknown
+Expected one source for 11, found 0 in raw_videos
+Expected one source for 17, found 0 in raw_videos

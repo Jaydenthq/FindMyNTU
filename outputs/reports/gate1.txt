@@ -1,0 +1,4 @@
+Gate 1 | review required
+09 | 158 timestamps | 632 views | blur threshold 83.188 | {'transition': 16, 'blur': 86, 'duplicate': 352, 'kept': 146, 'non_place': 32} | kept 23.1%
+09 missing upload date. Used unknown prefix.
+Pilot videos outside this run: 01, 11, 17

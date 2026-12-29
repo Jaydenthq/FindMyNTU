@@ -1,0 +1,38 @@
+# Draft. Chinese strings are search candidates for review, not official translations.
+places:
+  - place_id: the_hive
+    name: The Hive
+    aliases: [The Hive, Learning Hub South, LHS, UOB Innovation Hub, dim sum building, 蜂巢, 小笼包楼]
+    parent_building: null
+    zones: []
+    levels: []
+  - place_id: the_arc
+    name: The Arc
+    aliases: [The Arc, Learning Hub North, LHN, 北部学习中心]
+    parent_building: null
+    zones: []
+    levels: []
+  - place_id: gaia
+    name: Gaia
+    aliases: [Gaia, 盖亚]
+    parent_building: null
+    zones: []
+    levels: []
+  - place_id: north_spine
+    name: North Spine
+    aliases: [North Spine, North Spine Plaza, 北区广场, 北脊]
+    parent_building: null
+    zones: []
+    levels: []
+  - place_id: south_spine
+    name: South Spine
+    aliases: [South Spine, 南脊]
+    parent_building: null
+    zones: []
+    levels: []
+  - place_id: lwn_library
+    name: Lee Wee Nam Library
+    aliases: [Lee Wee Nam Library, LWN Library, 李伟南图书馆]
+    parent_building: north_spine
+    zones: [quiet_zone, hygge]
+    levels: ['5']
