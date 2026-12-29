@@ -148,3 +148,17 @@ or independent reviewer agreement. The other three pilot videos still need testi
 Use the [tracking issues](https://github.com/Jaydenthq/FindMyNTU/milestone/1) for progress updates. Keep each bracketed title prefix intact. Check off results only when the corresponding measurements are available. Submit scorecard changes through a pull request.
 
 From the repository root, `python scripts/pilot_issues.py` previews the three checklists locally. The maintainer can use `python scripts/pilot_issues.py --create` with an authenticated GitHub CLI to add any missing tracking issues to Jaydenthq/FindMyNTU. This leaves existing open and closed issues untouched.
+
+## Optional people coverage comparison
+
+Use this separate diagnostic to prioritize crowded scenes for review, especially seated groups. It leaves the original detector, manifest and thresholds intact. The [Video 09 comparison](outputs/reports/people-review.txt) covers a single video.
+
+Obtain the full-precision `human_segmentation_pphumanseg_2023mar.onnx` model from [OpenCV Zoo](https://github.com/opencv/opencv_zoo/tree/main/models/human_segmentation_pphumanseg) under its Apache 2.0 license. Save it locally under `data/models/`. The script verifies the published file checksum before loading. No model weights or images are sent to a service.
+
+From the repository root, replace the ZIP path with your private result and use its two-digit video ID.
+
+```sh
+python scripts/coverage_review.py 01 --model data/models/human_segmentation_pphumanseg_2023mar.onnx --archive /path/to/FindMyNTU-01-gate1.zip
+```
+
+The output is `data/review/01_coverage_previews.csv`, sorted by estimated person coverage. Omit `--archive` when running the script from a filter workspace containing the original samples and decisions. Original results use `01_coverage.csv`. Ignore small differences between previews and originals. Review the images before acting on a flag.

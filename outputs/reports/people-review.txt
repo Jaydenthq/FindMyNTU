@@ -1,0 +1,25 @@
+Video 09 | Optional people coverage comparison
+
+Scope
+146 retained views from one video. In one classroom shot, all 16 retained
+views visibly contain students. The original OpenCV HOG detector estimated
+zero coverage in eight of them. Seated groups are an important failure case.
+
+Test
+Compare the existing estimate against the share of image pixels assigned to
+people by OpenCV Zoo PPHumanSeg (2023mar). No model training or remote image
+processing. The published keep/reject decisions and 35% threshold are unchanged.
+
+Results
+- For the eight missed classroom views, the mask estimates span 17.23–30.41%.
+- The highest 16 mask estimates in this video are all from the classroom.
+- None of the 146 estimates exceeds 35%. A visible group can still fall below
+  the reject limit. The estimates flag images that deserve closer review.
+- Using 960-pixel JPEG review copies preserved the same set of 16 top views.
+  The median absolute change in estimated coverage was 0.02 percentage points.
+  Lower resolutions and other locations need independent checks.
+
+Limitations
+All classroom views come from a single shot. These comparisons do not measure
+accuracy against ground-truth masks. Do not infer that a view with a low score
+is cleared for display. Inspect people, graphics and rights separately.
