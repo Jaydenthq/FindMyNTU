@@ -113,6 +113,23 @@ Git, run git status and python scripts/check_staged.py before each commit. Never
 stage media, private links, captions, secrets or weights. Review manifest free
 text for privacy before any sharing.
 
+## Video 09 reproduction check
+
+We replayed the original 157.4-second stacked panorama in a fresh workspace.
+The run used Python 3.12.14, FFmpeg 7.1.5, OpenCV 4.14.0, NumPy 2.5.5,
+Pillow 13.0.0 and PyYAML 6.0.5 on Linux. The source file and the original
+review decisions stayed private.
+
+| Comparison against the first run | Result |
+| --- | --- |
+| Decoded views and filter decisions | 632/632 matched |
+| Kept views | 146/146 JPEGs matched byte for byte |
+| Label export after reusing the same review CSV | Both public CSV files matched byte for byte |
+| Review strips and rebuilt dataset | 8/8 strips and 146/146 images matched byte for byte |
+
+This checks repeatability on one machine. It does not measure building accuracy
+or independent reviewer agreement. The other three pilot videos still need testing.
+
 ## Update the pilot OKRs
 
 Use the [tracking issues](https://github.com/Jaydenthq/FindMyNTU/issues?q=is%3Aissue%20in%3Atitle%20%22Pilot%20OKR%22) for progress updates. Keep each bracketed title prefix intact. Check off results only when the corresponding measurements are available. Submit scorecard changes through a pull request.

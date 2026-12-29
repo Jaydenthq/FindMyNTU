@@ -25,6 +25,8 @@ This repository contains the offline dataset pipeline. Photo matching, descripti
 | Labelling | [8 scenes](outputs/segments.csv) with 76 provisional exterior views and 70 unknown views. |
 | Accuracy | [Gate 2 review](outputs/reports/gate2.txt) is open. No accuracy scores are available yet. |
 
+A [clean replay](RUNBOOK.md#video-09-reproduction-check) matched every filtering decision and both exported CSVs using the same private review notes.
+
 **Why review matters** · A 360° camera can face four directions at once. Only 24 of the 76 views linked to The Hive face its towers, and 13 of those contain editorial graphics. Even the remaining 11 come from the same daytime viewpoint. Counting them as independent visits would exaggerate coverage.
 
 ## Review Video 09

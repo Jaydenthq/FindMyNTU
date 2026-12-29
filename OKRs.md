@@ -17,7 +17,7 @@ The pilot tests whether we can assemble reliable reference images before buildin
 ## O1 Complete a reproducible four-video pilot
 
 **Lead** · Pipeline maintainer<br>
-**Baseline** · Video 09 reached segment review. Videos 01, 11 and 17 still need processing.
+**Baseline** · Video 09 reached segment review and [reproduced the original exports](RUNBOOK.md#video-09-reproduction-check). Videos 01, 11 and 17 still need processing.
 
 - [ ] **KR 1.1** Produce filtering counts, segment evidence and private review strips for all four videos. Record a reviewer decision for each video.
 - [ ] **KR 1.2** Keep 10–70% of sampled views in each video. Investigate every outlier before continuing. Video 09 retained 146 of 632 views (23.1%).
