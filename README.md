@@ -1,18 +1,18 @@
 # FindMyNTU
 
-**Find a place at Nanyang Technological University, Singapore from a photo or a few words.** A student might call The Hive the “dim sum building” or remember only a reading corner next to a printer. The first step is building a collection of reference views with evidence for each location.
+**Use a photo or a few words to find a place on NTU’s campus in Singapore.** A student might call The Hive the “dim sum building” or remember only a reading corner next to a printer. We’re building a collection of reference views with evidence for each location at Nanyang Technological University.
 
-[**Pilot OKRs**](OKRs.md) · [**GitHub Issues**](https://github.com/Jaydenthq/FindMyNTU/issues) · [**Review a scene**](https://github.com/Jaydenthq/FindMyNTU/issues/new?template=scene-review.yml) · [**Run locally**](RUNBOOK.md)
+[**Pilot OKRs**](OKRs.md) · [**Pilot milestone**](https://github.com/Jaydenthq/FindMyNTU/milestone/1) · [**Review a scene**](https://github.com/Jaydenthq/FindMyNTU/issues/new?template=scene-review.yml) · [**Run locally**](RUNBOOK.md)
 
 ## What we are testing
 
 | Pilot objective | Target |
 | --- | --- |
-| Reproduce the dataset | Four videos processed with consistent splits and no missing files |
-| Check label quality | At least 45 correct building labels per 50 reviewed, with at most 2 errors per 50 high-confidence labels |
-| Cover the campus | 20–30 verified spots across The Hive, Gaia and North Spine |
+| [Reproduce the dataset](https://github.com/Jaydenthq/FindMyNTU/issues/1) | Four videos processed with consistent splits and no missing files |
+| [Check label quality](https://github.com/Jaydenthq/FindMyNTU/issues/2) | At least 45 correct building labels per 50 reviewed, with at most 2 errors per 50 high-confidence labels |
+| [Cover the campus](https://github.com/Jaydenthq/FindMyNTU/issues/3) | 20–30 verified spots across The Hive, Gaia and North Spine |
 
-See the [nine key results](OKRs.md) for the full checks and current gaps.
+Open an objective above to track its checklist or read the [nine key results](OKRs.md) together.
 
 ## Pilot status
 

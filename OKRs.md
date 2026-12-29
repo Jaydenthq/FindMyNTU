@@ -4,15 +4,15 @@
 **Scope** · The Hive, Gaia and North Spine at Nanyang Technological University, Singapore<br>
 **Check-in** · After each video and once a week while work is active
 
-[Project overview](README.md) · [Tracking issues](https://github.com/Jaydenthq/FindMyNTU/issues?q=is%3Aissue%20in%3Atitle%20%22Pilot%20OKR%22) · [Review a scene](https://github.com/Jaydenthq/FindMyNTU/issues/new?template=scene-review.yml)
+[Project overview](README.md) · [Tracking issues](https://github.com/Jaydenthq/FindMyNTU/milestone/1) · [Review a scene](https://github.com/Jaydenthq/FindMyNTU/issues/new?template=scene-review.yml)
 
 The pilot tests whether we can assemble reliable reference images before building photo and text search. Use one GitHub issue per objective. Claim work in a comment, then post the measured result, sample size, evidence link and next blocker. The maintainer checks off results after review. Keep missing measurements pending.
 
-| Objective | Progress at Gate 2 | Next decision |
+| Objective | Progress at Gate 2 | Tracking issue |
 | --- | --- | --- |
-| [O1 · Pilot](#o1-complete-a-reproducible-four-video-pilot) | 1/4 videos through filtering | Bring the other three into review |
-| [O2 · Accuracy](#o2-make-the-labels-trustworthy) | 0/4 accuracy checks scored | Review the six unknown scenes |
-| [O3 · Coverage](#o3-cover-distinct-places-across-campus) | 0 verified zones | Confirm independent visits |
+| [O1 · Pilot](#o1-complete-a-reproducible-four-video-pilot) | 1/4 videos through filtering | [#1 · Pilot videos](https://github.com/Jaydenthq/FindMyNTU/issues/1) |
+| [O2 · Accuracy](#o2-make-the-labels-trustworthy) | 0/4 accuracy checks scored | [#2 · Review labels](https://github.com/Jaydenthq/FindMyNTU/issues/2) |
+| [O3 · Coverage](#o3-cover-distinct-places-across-campus) | 0 verified zones | [#3 · Coverage gaps](https://github.com/Jaydenthq/FindMyNTU/issues/3) |
 
 ## O1 Complete a reproducible four-video pilot
 

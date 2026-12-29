@@ -132,6 +132,6 @@ or independent reviewer agreement. The other three pilot videos still need testi
 
 ## Update the pilot OKRs
 
-Use the [tracking issues](https://github.com/Jaydenthq/FindMyNTU/issues?q=is%3Aissue%20in%3Atitle%20%22Pilot%20OKR%22) for progress updates. Keep each bracketed title prefix intact. Check off results only when the corresponding measurements are available. Submit scorecard changes through a pull request.
+Use the [tracking issues](https://github.com/Jaydenthq/FindMyNTU/milestone/1) for progress updates. Keep each bracketed title prefix intact. Check off results only when the corresponding measurements are available. Submit scorecard changes through a pull request.
 
 From the repository root, `python scripts/pilot_issues.py` previews the three checklists locally. The maintainer can use `python scripts/pilot_issues.py --create` with an authenticated GitHub CLI to add any missing tracking issues to Jaydenthq/FindMyNTU. This leaves existing open and closed issues untouched.
