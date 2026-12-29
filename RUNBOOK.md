@@ -2,6 +2,19 @@
 
 [Project](README.md) · [Pilot OKRs](OKRs.md)
 
+## Continue the pilot in Colab
+
+[Open the pilot notebook](https://colab.research.google.com/github/Jaydenthq/FindMyNTU/blob/main/notebooks/FindMyNTU-pilot.ipynb). Select **Runtime → Run all** on a standard CPU runtime. Choose the Google account with the **NTU Videos** folder. The notebook checks the three expected source identifiers and uses the Drive API to download and verify each original within Colab. It skips Video 09 and the other 20 videos.
+
+- Each video gets its own temporary working directory. Full-size frames stay there. The temporary runtime can expire.
+- By default, the notebook writes a new private ZIP per video in the root of **My Drive**. To download locally instead, untick **save_private_zips_to_my_drive** first. Source files and sharing permissions stay untouched.
+- If automatic folder discovery fails, check the Google account, enable **ask_for_folder_link** and paste the folder link into the hidden prompt. Never save a link in the public notebook.
+- Each ZIP contains the original filtering decisions, grids, an extra people check and reduced previews. The export reduces preview size as needed to stay below 180 MiB and falls back to grids if necessary. Full-size reference images remain local to the runtime.
+- The people check samples up to 50 retained views with zero estimated person coverage. Frontal and profile detectors flag possible missed faces. The flags can be wrong and never change keep or reject decisions.
+- If a run disconnects, rerun it with the same account. Verified ZIPs from the same source and code revision in My Drive are skipped. A local-only download cannot be detected in a fresh session.
+
+Look for `FindMyNTU-01-gate1.zip`, `FindMyNTU-11-gate1.zip` and `FindMyNTU-17-gate1.zip`. Inspect each retention warning before labelling. Keep these files private. Review results before proceeding to the next gate.
+
 ## First run
 
 Install Python 3.11 or 3.12, FFmpeg/ffprobe with v360 and Tesseract with English

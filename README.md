@@ -4,6 +4,8 @@
 
 [**Pilot OKRs**](OKRs.md) · [**Pilot milestone**](https://github.com/Jaydenthq/FindMyNTU/milestone/1) · [**Review a scene**](https://github.com/Jaydenthq/FindMyNTU/issues/new?template=scene-review.yml) · [**Run locally**](RUNBOOK.md)
 
+**For the pilot maintainer** · [Open the three remaining videos in Colab](https://colab.research.google.com/github/Jaydenthq/FindMyNTU/blob/main/notebooks/FindMyNTU-pilot.ipynb). Use **Runtime → Run all** and choose the Google account with access to the source folder. This produces private review ZIPs. The public project and scene review below work without Drive access.
+
 ## What we are testing
 
 | Pilot objective | Target |
