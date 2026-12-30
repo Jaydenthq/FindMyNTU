@@ -149,16 +149,25 @@ def prepare(work):
         shutil.copyfile(ROOT / "sources.example.yaml", cfg)
 
 
-def process(work, vid, python=sys.executable):
+def process(work, vid, python=sys.executable, *, input_file=None):
     if vid not in PILOT:
         raise ValueError("Only the remaining pilot videos are enabled")
 
     def call(*args):
-        subprocess.run([str(python), "-u", *map(str, args)], cwd=work, check=True)
+        subprocess.run(
+            [str(python), "-X", "utf8", "-u", *map(str, args)], cwd=work, check=True
+        )
 
-    call("ntu.py", "setup", vid)
-    call("ntu.py", "filter", vid, "--approved", "setup")
+    selected = (
+        []
+        if input_file is None
+        else ["--input-file", Path(input_file).resolve(strict=True)]
+    )
+    call("ntu.py", "setup", vid, *selected)
+    call("ntu.py", "filter", vid, "--approved", "setup", *selected)
+    print(vid, "| Checking for missed faces...", flush=True)
     call(ROOT / "scripts/people_review.py", vid)
+    print(vid, "| Preparing review ZIP...", flush=True)
     call(ROOT / "scripts/gate1_pack.py", vid)
     return work / f"FindMyNTU-{vid}-gate1.zip"
 

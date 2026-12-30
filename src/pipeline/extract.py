@@ -3,6 +3,7 @@
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -38,18 +39,26 @@ def probe(path):
     return w, h, float(info["format"]["duration"]), spherical
 
 
-def source(vid, cfg, root):
+def source(vid, cfg, root, *, input_file=None):
     require(re.fullmatch("[0-9]{2}", vid), "Expected two-digit video id")
-    files = [
-        p
-        for p in Path(root).glob(vid + "*")
-        if p.suffix.lower() in {".webm", ".mp4", ".mov", ".mkv", ".avi"}
-        and re.match(vid + r"(?:\D|$)", p.name)
-    ]
-    require(
-        len(files) == 1, f"Expected one source for {vid}, found {len(files)} in {root}"
-    )
-    path = files[0]
+    extensions = {".webm", ".mp4", ".mov", ".mkv", ".avi"}
+    if input_file is not None:
+        path = Path(input_file).resolve(strict=True)
+        require(
+            path.is_file() and path.suffix.lower() in extensions,
+            "Expected a local video",
+        )
+    else:
+        files = [
+            p
+            for p in Path(root).glob(vid + "*")
+            if p.suffix.lower() in extensions and re.match(vid + r"(?:\D|$)", p.name)
+        ]
+        require(
+            len(files) == 1,
+            f"Expected one source for {vid}, found {len(files)} in {root}",
+        )
+        path = files[0]
     item = {}
     if (DATA / "sources.yaml").exists():
         item = load(DATA / "sources.yaml")["videos"].get(vid, {})
@@ -196,6 +205,15 @@ def extract(meta, cfg):
             return cache["frames"]
     result = []
     for t, yaw, im in sample(meta, cfg):
+        if len(result) % 25 == 0:
+            require(
+                shutil.disk_usage(work).free >= 256 * 1024**2,
+                "Low disk space. Free some space before running the same video again.",
+            )
+            print(
+                f"{vid} | Reading video {t:.0f} / {meta['duration']:.0f} seconds",
+                flush=True,
+            )
         name = f"{t:06d}s" + ("" if yaw == "" else f"_yaw{yaw:03}") + ".jpg"
         ok, jpg = cv2.imencode(".jpg", im, [cv2.IMWRITE_JPEG_QUALITY, 94])
         require(ok, "JPEG encode failed")

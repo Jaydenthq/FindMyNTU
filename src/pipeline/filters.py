@@ -60,7 +60,12 @@ def measure(meta, samples, c):
     models = people_model()
     last = {}
     result = []
-    for s in samples:
+    for i, s in enumerate(samples, 1):
+        if i == 1 or i % 25 == 0 or i == len(samples):
+            print(
+                f"{meta['video_id']} | Checking quality {i} / {len(samples)}",
+                flush=True,
+            )
         frame = image(work / s["file"])
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         sharpness = float(cv2.Laplacian(gray, cv2.CV_32F).var())

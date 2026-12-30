@@ -2,6 +2,30 @@
 
 [Project](README.md) · [Pilot OKRs](OKRs.md)
 
+## Windows pilot
+
+**Already have the three videos?** You can process them where they are on a Windows 10 or 11 x64 laptop. The only required downloads are the project and its first-use software. Keep your videos private.
+
+1. [Download the project ZIP](https://github.com/Jaydenthq/FindMyNTU/archive/refs/heads/main.zip). Right-click it in File Explorer, choose **Extract All**, then open the extracted folder. Extract any ZIP that contains the original videos separately.
+2. Double-click **Start-Here.cmd**. Windows may show **Start-Here**. The first run downloads about 178 MB of tools and verifies their SHA-256 checksums before extraction. No administrator access, API key, Git installation or separate Python setup is required.
+3. In the file picker, hold **Ctrl** and click all three original files. Click **Open**. One video at a time works too, including when the files are in different folders. Keep the original names with their bracketed video IDs.
+4. Keep the window open and the laptop awake. Allow several GB of space on the Windows drive for full-size frames. The program reads each selected original directly. It does not move, edit or upload your videos. It skips Video 09 and the other 20 recordings.
+5. File Explorer opens the review folder. Send the resulting ZIPs privately to the reviewer. To find the files later, paste `%LOCALAPPDATA%\FindMyNTU\Review` in the File Explorer address bar and open the subfolder for this revision.
+
+| Video | Source | Expected review ZIP |
+| --- | --- | --- |
+| 01 | Campus walking tour, WebM | `FindMyNTU-01-gate1.zip` |
+| 11 | Gaia building tour, WebM | `FindMyNTU-11-gate1.zip` |
+| 17 | The Hive, South Spine and North Spine, MKV | `FindMyNTU-17-gate1.zip` |
+
+Open the kept and rejected grids inside each ZIP before accepting any data. The ZIP also includes decision reasons, a manifest with unknown labels, a second check for missed faces and reduced previews when space permits. Each ZIP is capped at 180 MiB. A retention warning asks for human review. Keep the records even if a warning appears. This step stops before OCR, speech recognition or location labelling.
+
+**If interrupted**, reopen the same launcher and select the same files. It verifies source and archive checksums before skipping a completed video. Completed stages can be reused. An interrupted stage may restart. A conflicting review copy is preserved. Store the earlier copy separately before retrying. If an install fails, check your connection and free space. If your device blocks the launcher, leave its security settings in place and use the Colab option below.
+
+**Technical details** · The launcher uses Windows curl and PowerShell, embedded CPython 3.13.15 from python.org, pinned PyPI wheels and the Gyan Windows FFmpeg 8.0.1 essentials build from GitHub. See [Start-Here.cmd](Start-Here.cmd) and [the pinned packages](scripts/windows_deps.py). Tools, cached packages, per-video runs and review copies live under `%LOCALAPPDATA%\FindMyNTU`. The process leaves system PATH and Python installations unchanged. A private kit can include a local `data/pilot.fingerprints.json` map of video numbers to original checksums, so renamed files can be verified. Keep that map out of Git.
+
+On other systems with the dependencies from **First run** below, `python scripts/local_pilot.py "/path/to/original video.webm"` accepts one to three original paths. Retain the bracketed source ID in each name. Review copies are under `data/local-pilot/Review/`. Both launchers use the same filter as Colab and record a split per video.
+
 ## Continue the pilot in Colab
 
 [Open the pilot notebook](https://colab.research.google.com/github/Jaydenthq/FindMyNTU/blob/main/notebooks/FindMyNTU-pilot.ipynb). Select **Runtime → Run all** on a standard CPU runtime. Choose the Google account with the **NTU Videos** folder. The notebook checks the three expected source identifiers and uses the Drive API to download and verify each original within Colab. It skips Video 09 and the other 20 videos.

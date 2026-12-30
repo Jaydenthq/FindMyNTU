@@ -49,3 +49,8 @@ __pycache__/
 build/
 dist/
 .DS_Store
+*.zip
+*.whl
+*.partial
+*.exe
+*.dll

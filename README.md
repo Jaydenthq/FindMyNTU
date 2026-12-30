@@ -4,7 +4,11 @@
 
 [**Pilot OKRs**](OKRs.md) · [**Pilot milestone**](https://github.com/Jaydenthq/FindMyNTU/milestone/1) · [**Review a scene**](https://github.com/Jaydenthq/FindMyNTU/issues/new?template=scene-review.yml) · [**Run locally**](RUNBOOK.md)
 
-**For the pilot maintainer** · [Open the three remaining videos in Colab](https://colab.research.google.com/github/Jaydenthq/FindMyNTU/blob/main/notebooks/FindMyNTU-pilot.ipynb). Use **Runtime → Run all** and choose the Google account with access to the source folder. This produces private review ZIPs. The public project and scene review below work without Drive access.
+## Process the three pilot videos
+
+If you have the original downloads on **Windows 10 or 11 x64**, [download the project ZIP](https://github.com/Jaydenthq/FindMyNTU/archive/refs/heads/main.zip), choose **Extract All** and open **Start-Here.cmd**. Hold **Ctrl** to select **01** (campus walk), **11** (Gaia) and **17** (The Hive and the Spines). The [Windows guide](RUNBOOK.md#windows-pilot) covers first use, resuming and where to find the three private review ZIPs.
+
+If your originals are in Drive, [open the pilot in Colab](https://colab.research.google.com/github/Jaydenthq/FindMyNTU/blob/main/notebooks/FindMyNTU-pilot.ipynb) and choose **Runtime → Run all** with the account that can access the source folder. Both options stop after filtering. Keep all media and review ZIPs private.
 
 ## What we are testing
 

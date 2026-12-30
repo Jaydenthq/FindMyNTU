@@ -26,7 +26,11 @@ def main():
         ],
     )
     p.add_argument("videos", nargs="*")
-    p.add_argument("--root", default="raw_videos")
+    inputs = p.add_mutually_exclusive_group()
+    inputs.add_argument("--root", default="raw_videos")
+    inputs.add_argument(
+        "--input-file", help="Use one explicitly selected local file for one video ID"
+    )
     p.add_argument("--approved", choices=["setup", "filter", "review", "labels"])
     p.add_argument(
         "--allow-batch",
@@ -36,6 +40,8 @@ def main():
     args = p.parse_args()
     cfg = load("config.yaml")
     vids = args.videos or cfg["pilot"]
+    if args.input_file is not None and len(vids) != 1:
+        p.error("--input-file requires exactly one video ID")
     places = {v["place_id"]: v for v in load("places.yaml")["places"]}
     try:
         require(
@@ -57,12 +63,12 @@ def main():
                 + (
                     "Tesseract detected"
                     if shutil.which("tesseract")
-                    else "install Tesseract before prepare"
+                    else "Tesseract is optional for filtering and needed later for reading signs"
                 ),
             ]
             for vid in vids:
                 try:
-                    m = source(vid, cfg, args.root)
+                    m = source(vid, cfg, args.root, input_file=args.input_file)
                     results.append(
                         f"{vid}: {m['width']}x{m['height']} {m['duration']:.2f}s {m['layout']}, "
                         f"upload {m['upload_date'] or 'unknown'}"
@@ -93,7 +99,7 @@ def main():
             )
         lines = []
         for vid in vids:
-            meta = source(vid, cfg, args.root)
+            meta = source(vid, cfg, args.root, input_file=args.input_file)
             print(f"{args.step} {vid}", flush=True)
             if args.step == "transcribe":
                 transcribe(meta)
