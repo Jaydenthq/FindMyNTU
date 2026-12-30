@@ -8,7 +8,7 @@ import sys
 NOTEBOOK = "notebooks/FindMyNTU-pilot.ipynb"
 ALLOWED = re.compile(
     r"(?:\.github/ISSUE_TEMPLATE/scene-review\.yml|[\w.-]+\.(?:yaml|py|md)|"
-    r"Start-Here\.cmd|\.gitignore|requirements[\w-]*\.txt|(?:scripts|src|tests)/[\w/.-]+\.py|"
+    r"scripts/pilot_inbox\.html|Start-Here\.cmd|\.gitignore|requirements[\w-]*\.txt|(?:scripts|src|tests)/[\w/.-]+\.py|"
     r"outputs/(?:metadata_manifest.csv|segments.csv|reports/[\w.-]+\.txt))"
 )
 

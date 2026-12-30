@@ -26,6 +26,18 @@ Open the kept and rejected grids inside each ZIP before accepting any data. The 
 
 On other systems with the dependencies from **First run** below, `python scripts/local_pilot.py "/path/to/original video.webm"` accepts one to three original paths. Retain the bracketed source ID in each name. Review copies are under `data/local-pilot/Review/`. Both launchers use the same filter as Colab and record a split per video.
 
+## Private browser upload
+
+If you have the project owner's private workspace link, open it in your own signed-in browser. Click **Choose videos**, select original files from 01, 11 and 17, then choose **Upload and filter**. Files transfer to that workspace. Keep the tab open until they arrive. If interrupted, select the same originals again to resume. Filtering runs one file at a time and stops for review. The ZIP links on that page are optional. No need to run the Windows or Colab launcher as well.
+
+The uploader serves a single trusted user. It has no account system. Use it on loopback or behind an authenticated, owner-only preview. Never expose the port to the public internet. The static page alone cannot process files. The [server](scripts/pilot_inbox.py) loads private `inputs.json` from the directory passed to `--folder`. Use a JSON object keyed by `01`, `11` and `17`, each with the expected integer byte `size` and lowercase `sha256` from an authorized inventory. Keep this directory private.
+
+```sh
+python scripts/pilot_inbox.py --folder data/private-pilot --port 3000
+```
+
+By default, the server listens on the local loopback interface. The hosted version uses the preview hostname supplied by the authenticated environment. It accepts contiguous chunks, checks the entire received file against the inventory before decoding, and stores the original in `sources/` and the results in `runs/` under the chosen directory. A transfer with the wrong checksum is discarded. The only downloadable files are completed review ZIPs. Keep original downloads until you have backed up the private results.
+
 ## Continue the pilot in Colab
 
 [Open the pilot notebook](https://colab.research.google.com/github/Jaydenthq/FindMyNTU/blob/main/notebooks/FindMyNTU-pilot.ipynb). Select **Runtime → Run all** on a standard CPU runtime. Choose the Google account with the **NTU Videos** folder. The notebook checks the three expected source identifiers and uses the Drive API to download and verify each original within Colab. It skips Video 09 and the other 20 videos.

@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus video review · FindMyNTU</title>
+    <link rel="icon" href="data:," />
+    <style nonce="__NONCE__">
+      :root {
+        --ink: #172e29;
+        --muted: #566a62;
+        --pine: #096449;
+        --line: #dce4df;
+        --pale: #e7f3eb;
+        --bg: #f6f8f5;
+        --red: #9f3829;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          16px/1.48 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .bar,
+      main,
+      footer {
+        width: min(1040px, 90%);
+        margin: auto;
+      }
+      .bar,
+      .brand,
+      .security,
+      .row,
+      .foot,
+      .note,
+      .buttons,
+      .count {
+        display: flex;
+        align-items: center;
+      }
+      .bar {
+        justify-content: space-between;
+        height: 76px;
+      }
+      .brand {
+        font-size: 21px;
+        font-weight: 730;
+        letter-spacing: -0.9px;
+        gap: 11px;
+      }
+      .security {
+        gap: 7px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      svg {
+        display: block;
+        flex: none;
+      }
+      .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 50px 0 30px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 1.75px;
+        font-weight: 700;
+        color: var(--pine);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(34px, 4.1vw, 48px);
+        letter-spacing: -1.85px;
+        line-height: 1.12;
+        margin: 10px 0 12px;
+        font-weight: 680;
+      }
+      .hero p {
+        color: var(--muted);
+        max-width: 570px;
+        font-size: 17px;
+      }
+      .drawing {
+        width: 274px;
+        max-width: 31%;
+        height: auto;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.04fr 1fr;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        background: white;
+        box-shadow: 0 6px 15px #132f2410;
+      }
+      .left {
+        padding: 22px;
+        display: flex;
+      }
+      .drop {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        border-radius: 13px;
+        border: 1.6px dashed #88af9c;
+        background: #f4faf6;
+        min-height: 326px;
+        padding: 24px;
+        transition: background 0.15s;
+      }
+      .drop.over {
+        background: #dcefe1;
+        border-color: var(--pine);
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.6px;
+        line-height: 1.25;
+        font-weight: 660;
+      }
+      .drop h2 {
+        margin: 17px 0 6px;
+      }
+      .drop p {
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 310px;
+      }
+      .buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 22px;
+      }
+      button,
+      .download {
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      button {
+        color: white;
+        background: var(--pine);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 21px;
+        border-radius: 9px;
+        border: 0;
+        line-height: 1.4;
+        font-size: 15px;
+      }
+      button:hover {
+        background: #074c38;
+      }
+      button:disabled {
+        opacity: 0.68;
+        cursor: default;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #d39220;
+        outline-offset: 4px;
+      }
+      button.link,
+      .download {
+        padding: 3px 0;
+        font-size: 14px;
+        color: var(--pine);
+        background: none;
+      }
+      button.link:hover,
+      .download:hover {
+        text-decoration: underline;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .right {
+        padding: 34px 32px 26px 26px;
+      }
+      .count {
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+        padding: 0 0 15px;
+      }
+      .count span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .row {
+        gap: 14px;
+        min-height: 88px;
+        padding: 14px 0;
+      }
+      .row + .row {
+        border-top: 1px solid var(--line);
+      }
+      .number {
+        font-size: 15px;
+        display: grid;
+        place-items: center;
+        flex: 0 0 42px;
+        height: 46px;
+        background: #eef2ef;
+        border-radius: 9px;
+        color: #46605a;
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+      }
+      .info {
+        flex: 1;
+        min-width: 0;
+      }
+      .name {
+        font-weight: 620;
+        font-size: 16px;
+        letter-spacing: -0.25px;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 2px;
+        overflow-wrap: anywhere;
+      }
+      .badge {
+        font-size: 12px;
+        font-weight: 570;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .badge:before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #becac3;
+      }
+      .row[data-mode="ok"] .badge,
+      .row[data-mode="ok"] .number {
+        color: var(--pine);
+      }
+      .row[data-mode="ok"] .number {
+        background: var(--pale);
+      }
+      .row[data-mode="ok"] .badge:before {
+        background: #198661;
+      }
+      .row[data-mode="busy"] .badge:before {
+        background: #d79a2e;
+      }
+      .row[data-mode="error"] .badge:before {
+        background: var(--red);
+      }
+      progress {
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: 5px;
+        border: 0;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 10px;
+        accent-color: var(--pine);
+      }
+      progress::-webkit-progress-bar {
+        background: var(--line);
+      }
+      progress::-webkit-progress-value {
+        background: var(--pine);
+      }
+      .download {
+        display: inline-block;
+        margin-top: 5px;
+      }
+      .decisions {
+        margin: 6px 0 2px;
+        font-size: 13px;
+      }
+      .decisions summary {
+        cursor: pointer;
+        color: var(--pine);
+        font-weight: 600;
+      }
+      .decisions dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 3px 8px;
+        padding: 8px 0;
+        margin: 6px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+      .decisions dd {
+        margin: 0;
+        font-variant-numeric: tabular-nums;
+        font-weight: 650;
+      }
+      .decisions p {
+        font-size: 13px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .row:has(details[open]) {
+        align-items: flex-start;
+      }
+      .row:has(details[open]) .badge {
+        margin-top: 5px;
+      }
+      summary:focus-visible {
+        outline: 2px solid #d39220;
+        outline-offset: 3px;
+      }
+      #alert {
+        color: var(--red);
+        margin-top: 14px;
+        font-size: 14px;
+      }
+      .foot {
+        justify-content: space-between;
+        gap: 25px;
+        margin-top: 26px;
+        padding: 1px 5px;
+      }
+      .note {
+        gap: 9px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .note svg {
+        color: var(--pine);
+      }
+      footer {
+        color: var(--muted);
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+        margin-top: 45px;
+        padding: 18px 4px 38px;
+      }
+      @media (max-width: 850px) {
+        .drawing {
+          display: none;
+        }
+        .hero {
+          margin: 38px 0 24px;
+        }
+        .bar,
+        main,
+        footer {
+          width: min(600px, 91%);
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .right {
+          padding: 14px 24px 12px;
+        }
+        .left {
+          padding: 17px;
+        }
+        .drop {
+          min-height: 265px;
+          padding: 20px;
+        }
+        .foot {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .note {
+          align-items: flex-start;
+        }
+        .note svg {
+          margin-top: 2px;
+        }
+        .bar {
+          height: 66px;
+        }
+        .hero p {
+          font-size: 16px;
+        }
+        footer {
+          margin-top: 25px;
+        }
+      }
+      @media (max-width: 480px) {
+        .brand {
+          font-size: 18px;
+          gap: 7px;
+        }
+        .security {
+          font-size: 12px;
+        }
+        .hero {
+          margin: 27px 0 21px;
+        }
+        .hero h1 {
+          font-size: 32px;
+          letter-spacing: -1.2px;
+        }
+        .drop {
+          min-height: 250px;
+          padding: 17px 12px;
+        }
+        .right {
+          padding: 10px 17px;
+        }
+        .number {
+          flex-basis: 34px;
+          height: 40px;
+          font-size: 14px;
+        }
+        .name {
+          font-size: 14px;
+        }
+        .row {
+          gap: 10px;
+          min-height: 78px;
+        }
+        .badge {
+          font-size: 11px;
+        }
+        .count h2,
+        .drop h2 {
+          font-size: 19px;
+        }
+        .meta {
+          font-size: 12px;
+        }
+        .count span {
+          font-size: 12px;
+        }
+        .left {
+          padding: 13px;
+        }
+        .drop p {
+          max-width: 255px;
+        }
+        .buttons {
+          margin-top: 16px;
+        }
+        .note {
+          font-size: 13px;
+        }
+        .security svg {
+          width: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" fill="#096449" rx="10" />
+            <path d="M18 29c-2-2-9-9-9-15a9 9 0 1 1 18 0c0 6-7 13-9 15Z" fill="#fff" />
+            <circle cx="18" cy="14" r="4" fill="#096449" /></svg
+          >FindMyNTU
+        </div>
+        <div class="security">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <rect x="5" y="10" width="14" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3" /></svg
+          >Private workspace
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="eyebrow">DATASET PILOT</div>
+          <h1>Prepare campus videos</h1>
+          <p>Choose your original downloads. We’ll filter the frames and show you which ones to review.</p>
+        </div>
+        <svg class="drawing" viewBox="0 0 300 150" fill="none" aria-hidden="true">
+          <defs>
+            <g id="floor" stroke="#326757" stroke-width="1.6">
+              <path d="M3 0 Q33 10 63 0L60 13Q32 21 6 13Z" fill="#e1ede3" />
+              <path d="M4 4Q33 13 62 4M6 11Q33 19 60 11" />
+              <path d="M14 7l1 6m5-5 1 6m6-5v6m6-6v6m6-6v6m6-7-1 6m7-7-1 6" stroke-width="1" opacity=".8" />
+            </g>
+            <g id="tower">
+              <path fill="#6ba68a" d="M5 0Q33-10 61 0L59 77H7Z" />
+              <use href="#floor" y="66" />
+              <use href="#floor" y="55" />
+              <use href="#floor" y="44" />
+              <use href="#floor" y="33" />
+              <use href="#floor" y="22" />
+              <use href="#floor" y="11" />
+              <use href="#floor" />
+              <path d="M3 0Q33-8 63 0Q33 10 3 0Z" fill="#c4dec9" stroke="#326757" stroke-width="1.6" />
+            </g>
+          </defs>
+          <circle cx="200" cy="73" r="59" fill="#f3deb0" />
+          <path d="M7 134Q55 98 102 115T210 112Q260 88 294 134" fill="#dbe9df" />
+          <path d="M70 130V82H211V130" fill="#799f8d" />
+          <use href="#tower" transform="translate(49 61) scale(.85)" />
+          <use href="#tower" transform="translate(126 31) scale(1.2)" />
+          <use href="#tower" transform="translate(189 58) scale(.88)" />
+          <use href="#tower" transform="translate(81 48) scale(1.02)" />
+          <path
+            d="M11 134h279M45 140h70m16 0h79"
+            stroke="#326757"
+            stroke-linecap="round"
+            stroke-width="1.5"
+          />
+          <g fill="#90be9b" stroke="#326757" stroke-width="1.5">
+            <path
+              d="M34 134v-14c-22-4-7-38 0-38s23 35 0 38M52 134v-10c-17-2-6-25 0-25s17 23 0 25M256 134v-18c-24-2-7-40 0-40s24 38 0 40M236 134v-11c-16-2-5-25 0-25s16 23 0 25"
+            />
+            <path d="M34 120V98m0 14-6-5m228 9V94m0 12 6-6" />
+          </g>
+          <path
+            d="M82 34q5-4 10 1 4-6 10-4m-50 13q4-3 8 1 4-5 9-4"
+            stroke="#326757"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </section>
+      <div class="grid">
+        <div class="left">
+          <section class="drop" id="drop" aria-labelledby="headline">
+            <svg width="80" height="68" viewBox="0 0 80 68" fill="none" aria-hidden="true">
+              <rect x="18" y="12" width="47" height="44" rx="8" fill="#c3dfca" transform="rotate(10 42 32)" />
+              <rect
+                x="11"
+                y="15"
+                width="52"
+                height="44"
+                rx="8"
+                fill="#fff"
+                stroke="#0a644b"
+                stroke-width="2.2"
+              />
+              <path
+                d="m27 33 10-10 10 10M37 24v20m-12 6h24"
+                stroke="#0a644b"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <h2 id="headline">Drop videos here</h2>
+            <p id="hint" aria-live="polite">WebM or MKV · Up to three videos</p>
+            <div class="buttons">
+              <input hidden type="file" id="files" multiple accept=".webm,.mkv,video/webm,video/x-matroska" />
+              <button type="button" id="choose" disabled>Choose videos</button>
+              <button type="button" id="upload" hidden>Upload and filter</button>
+              <button type="button" class="link" id="clear" hidden>Clear</button>
+            </div>
+            <p role="alert" id="alert" hidden></p>
+          </section>
+        </div>
+        <section class="right" aria-labelledby="listTitle">
+          <div class="count">
+            <h2 id="listTitle">Pilot videos</h2>
+            <span id="counter">Connecting…</span>
+          </div>
+          <div id="list"></div>
+        </section>
+      </div>
+      <div class="foot">
+        <p class="note">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="m8 12 3 3 5-6" /></svg
+          >09 · The Hive 360° already filtered. 146 of 632 views kept.
+        </p>
+        <p class="note">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="M12 3 4 6v6q0 6 8 9 8-3 8-9V6Z" />
+            <path d="m8 12 3 3 5-6" /></svg
+          >Uploads stay in your private cloud workspace.
+        </p>
+      </div>
+      <footer>
+        Keep this tab open during upload. Once the files arrive, filtering can continue in the workspace. No
+        video or review image is sent to GitHub.
+      </footer>
+    </main>
+    <script nonce="__NONCE__">
+      const $ = (id) => document.getElementById(id);
+      const names = { "01": "NTU campus walk", 11: "Gaia building tour", 17: "The Hive & the Spines" };
+      const order = ["01", "11", "17"];
+      const selected = new Map(),
+        rows = new Map();
+      let info,
+        busy = false,
+        current = "",
+        refreshTimer,
+        disconnected = false;
+      const percent = (row) => Math.floor((row.received * 100) / row.size);
+      const mb = (size) => (size / 1e6).toFixed(1) + " MB";
+      const word = (n) => (n === 1 ? "video" : "videos");
+      function message(text = "") {
+        $("alert").textContent = text;
+        $("alert").hidden = !text;
+      }
+      function make(tag, cls, label = "") {
+        const item = document.createElement(tag);
+        item.className = cls;
+        item.textContent = label;
+        return item;
+      }
+      function showReasons(box, row) {
+        const kept = row.counts.kept || 0,
+          rejected = row.views - kept;
+        const labels = {
+          blur: "Blur",
+          duplicate: "Near-duplicate",
+          transition: "Dark or bright transition",
+          face: "Large face",
+          people: "People coverage",
+          non_place: "Non-place image",
+        };
+        const list = make("dl", "");
+        for (const [key, n] of Object.entries(row.counts).sort((a, b) => b[1] - a[1])) {
+          if (key !== "kept") list.append(make("dt", "", labels[key] || key), make("dd", "", String(n)));
+        }
+        const rate = ((100 * kept) / row.views).toFixed(1);
+        const title = make("summary", "", rejected + " rejected · " + rate + "% kept");
+        const check = row.warning
+          ? "The keep rate is outside the pilot range. Check both image grids before labelling."
+          : "Inspect both image grids before labelling.";
+        box.replaceChildren(title);
+        if (rejected) box.append(list);
+        box.append(make("p", "", check));
+      }
+      for (const v of order) {
+        const el = make("div", "row"),
+          details = make("div", "info"),
+          meta = make("div", "meta", "Checking file…");
+        const progress = make("progress", "");
+        progress.max = 100;
+        progress.hidden = true;
+        progress.setAttribute("aria-label", names[v] + " upload");
+        const link = make("a", "download", "Download review ZIP");
+        link.hidden = true;
+        link.href = "/review/" + v;
+        link.download = "FindMyNTU-" + v + "-gate1.zip";
+        const retry = make("button", "link", "Continue filtering");
+        retry.hidden = true;
+        retry.onclick = () => resume(v);
+        const reasons = make("details", "decisions");
+        reasons.hidden = true;
+        details.append(make("div", "name", names[v]), meta, progress, reasons, link, retry);
+        const badge = make("span", "badge", "Waiting");
+        el.append(make("div", "number", v), details, badge);
+        $("list").appendChild(el);
+        rows.set(v, { el, meta, progress, badge, link, retry, reasons });
+      }
+      function render() {
+        let complete = 0,
+          active = 0,
+          uploaded = 0;
+        for (const v of order) {
+          const row = info.videos[v],
+            ui = rows.get(v),
+            staged = selected.has(v);
+          let status = "Waiting",
+            mode = "",
+            meta = row.extension.toUpperCase() + " · " + mb(row.size);
+          if (row.state === "ready") {
+            status = "Ready";
+            mode = "ok";
+            complete++;
+            meta =
+              (row.counts.kept || 0) +
+              " of " +
+              row.views +
+              " views kept" +
+              (row.warning ? " · Check retention" : "");
+          } else if (row.state === "failed" || (row.message && !staged)) {
+            status = "Check";
+            mode = "error";
+            meta = row.message;
+          } else if (
+            row.state === "uploaded" ||
+            (row.received === row.size && row.state === "waiting" && current !== v)
+          ) {
+            status = "Saved";
+            mode = "ok";
+            uploaded++;
+          } else if (["checking", "queued", "filtering"].includes(row.state)) {
+            mode = "busy";
+            active++;
+            status = { checking: "Checking", queued: "Queued", filtering: "Filtering" }[row.state];
+          } else if (v === current || row.received) {
+            status = percent(row) + "%";
+            mode = "busy";
+            if (v !== current) meta += staged ? " · Resume" : " · Select again";
+          } else if (staged) {
+            status = "Selected";
+            mode = "ok";
+          }
+          ui.el.dataset.mode = mode;
+          ui.badge.textContent = status;
+          ui.meta.textContent = meta;
+          ui.progress.hidden = !(row.state === "waiting" && (row.received || v === current));
+          ui.progress.value = percent(row);
+          if (row.state === "ready" && ui.reasons.hidden) showReasons(ui.reasons, row);
+          ui.reasons.hidden = row.state !== "ready";
+          ui.link.hidden = row.state !== "ready";
+          ui.retry.hidden =
+            busy ||
+            !(
+              row.state === "uploaded" ||
+              row.state === "failed" ||
+              (row.received === row.size && row.state === "waiting")
+            );
+        }
+        $("counter").textContent = complete + " of 3 ready";
+        const n = selected.size,
+          all = complete === 3;
+        const noMore = all || complete + active + uploaded === 3;
+        $("choose").disabled = busy;
+        $("choose").hidden = !!n || busy || noMore;
+        $("upload").hidden = !n || busy;
+        $("clear").hidden = $("upload").hidden;
+        $("upload").textContent = "Upload and filter " + (n ? n + " " + word(n) : "");
+        let title = "Drop videos here",
+          hint = "WebM or MKV · Up to three videos";
+        if (all) {
+          title = "Your reviews are ready";
+          hint =
+            "Return to chat and say “uploaded” to start the review. The ZIPs are already in your workspace.";
+        } else if (busy) {
+          title = current ? "Uploading video " + current : "Checking transfer";
+          hint = "Keep this tab open while your files transfer.";
+        } else if (n) {
+          title = n + " " + word(n) + " selected";
+          hint =
+            mb([...selected.values()].reduce((sum, f) => sum + f.size, 0)) +
+            " · Ready to send to this workspace";
+        } else if (noMore && uploaded) {
+          title = "Upload saved";
+          hint = "Choose Continue filtering beside each saved file.";
+        } else if (noMore) {
+          title = "All videos received";
+          hint = "Return to chat and say “uploaded”. Filtering may take several minutes.";
+        } else if (active || complete) {
+          title = "Add another video";
+          hint = "You can upload the remaining files or return to chat.";
+        }
+        $("headline").textContent = title;
+        $("hint").textContent = hint;
+      }
+      async function request(path, options = {}) {
+        const result = await fetch(path, { cache: "no-store", ...options });
+        if (result.status === 413)
+          throw Object.assign(Error("Transfer exceeds the connection limit."), { oversize: true });
+        if (!result.headers.get("content-type")?.includes("application/json"))
+          throw Error("Reconnect to your workspace and select the same files to resume.");
+        const data = await result.json();
+        if (!result.ok) throw Error(data.error || "Upload interrupted.");
+        return data;
+      }
+      async function refresh() {
+        const status = await request("/api/status");
+        info = status;
+        for (const [v] of selected) if (info.videos[v].state !== "waiting") selected.delete(v);
+        render();
+      }
+      function choose(files) {
+        if (busy || !info || !files.length) return;
+        const valid = new Map();
+        let error = "";
+        for (const file of files) {
+          const v = order.find(
+            (v) =>
+              info.videos[v].size === file.size &&
+              file.name.toLowerCase().endsWith("." + info.videos[v].extension),
+          );
+          if (!v) {
+            error = "Choose the original WebM and MKV files from Drive. Extract any ZIP first.";
+            break;
+          }
+          if (valid.has(v)) {
+            error = "Select only one copy of each video.";
+            break;
+          }
+          if (info.videos[v].state === "waiting") valid.set(v, file);
+        }
+        if (error) {
+          message(error);
+          return;
+        }
+        if (!valid.size) {
+          message("These videos have already arrived. Check their status in the list.");
+          return;
+        }
+        selected.clear();
+        for (const [v, file] of valid) selected.set(v, file);
+        message();
+        render();
+      }
+      function headers() {
+        return { "X-Pilot-Token": info.token };
+      }
+      async function resume(v) {
+        message();
+        try {
+          await request("/api/resume/" + v, { method: "POST", headers: headers() });
+          await refresh();
+        } catch (e) {
+          message(e.message);
+        }
+      }
+      async function send() {
+        if (busy || !selected.size) return;
+        busy = true;
+        message();
+        clearTimeout(refreshTimer);
+        try {
+          await refresh();
+          for (const [v, file] of [...selected.entries()].sort((a, b) => a[1].size - b[1].size)) {
+            current = v;
+            render();
+            const row = info.videos[v];
+            let chunk = info.chunk;
+            while (row.received < file.size) {
+              const start = row.received,
+                end = Math.min(file.size, start + chunk);
+              let data;
+              try {
+                data = await request("/api/upload/" + v, {
+                  method: "POST",
+                  headers: {
+                    ...headers(),
+                    "X-Pilot-Offset": String(start),
+                    "Content-Type": "application/octet-stream",
+                  },
+                  body: file.slice(start, end),
+                });
+              } catch (e) {
+                if (e.oversize && chunk > 524288) {
+                  chunk = 524288;
+                  continue;
+                }
+                throw e;
+              }
+              if (data.received !== end)
+                throw Error("Transfer position changed. Select the same files to resume.");
+              row.received = data.received;
+              render();
+            }
+            selected.delete(v);
+            await refresh();
+          }
+        } catch (e) {
+          message(e.message + " Your completed uploads are saved.");
+        } finally {
+          busy = false;
+          current = "";
+          render();
+          poll();
+        }
+      }
+      async function poll() {
+        clearTimeout(refreshTimer);
+        if (busy) return;
+        try {
+          const data = await request("/api/status");
+          if (busy) return;
+          const first = !info;
+          info = data;
+          for (const [v] of selected) if (info.videos[v].state !== "waiting") selected.delete(v);
+          if (first || disconnected) message();
+          disconnected = false;
+          render();
+        } catch (e) {
+          disconnected = true;
+          message("Connection interrupted. Reopen this page to resume.");
+        }
+        if (!busy && (!info || order.some((v) => info.videos[v].state !== "ready")))
+          refreshTimer = setTimeout(poll, 4000);
+      }
+      $("files").onchange = (e) => {
+        choose(e.target.files);
+        e.target.value = "";
+      };
+      $("choose").onclick = () => $("files").click();
+      $("upload").onclick = send;
+      $("clear").onclick = () => {
+        selected.clear();
+        message();
+        render();
+      };
+      for (const name of ["dragover", "dragleave", "drop"])
+        $("drop").addEventListener(name, (e) => {
+          e.preventDefault();
+          $("drop").classList.toggle("over", name === "dragover" && !busy);
+          if (name === "drop") choose(e.dataTransfer.files);
+        });
+      window.addEventListener("beforeunload", (e) => {
+        if (busy) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+      poll();
+    </script>
+  </body>
+</html>
